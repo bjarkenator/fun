@@ -31,13 +31,39 @@ git rebase master # when in human branc, we rebase master onto human
 
 
 
+# how to remove a file
+git rm -- removes from working area and index
+git rm --cached -- removes only from index
+
+# how to rename
+1. rename file
+2. git add renamed file
+3. git add orginal file name, git status shows that the file is renamed
+
+>> you can also uge git mv to move files ! easier !
+
+# what does git reset do ?
+
+#command that moves branches: commit, merge, rebase, pull
+
+# git reset > 	first step is move a branch
+#		ie. move master+HEAD to a new commit
+#               moves a branch to a specific commit
+#		reset --hard > reset copies from current commit to index + working hard
+#		reset --mixed > leave working area alone, but only updates the index
+#		reset --soft > dont touch index and working area
+#
+# sample git reset --hard fbe5356   -> see git log for commit numbers
+# git log show the details.
+#git log 
+# git reset HEAD file > does not in the repository but does a mixed reset -> ergo resets the index for the file
+# git reset --hard HEAD > popular command to do a clean sheet so all is equal to repository.
 
 
 
 
 
 
- 
 git config --global user.name "Your Name Here"
 git config --global user.email "your_email@youremail.com"
 git init
