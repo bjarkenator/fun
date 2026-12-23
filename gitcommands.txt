@@ -9,7 +9,7 @@ git commit -v containts diff of the stuff in the commit message
 
 git log --stat  nice overview + show depth and extend stuff has changed in ghraph
 git log -p      actual diff what actually was changed.
-git log --graph --decorate   --online tGshow complete graph and show positional reference and on one line
+git log --graph --decorate   --oneline tGshow complete graph and show positional reference and on one line
 gitk --all &  graphical front end to see branches.
 
 git branch 
@@ -90,7 +90,7 @@ gst git status
 
 
 # saving working area 
-git stash save 
+git stash push 
 # also include files not tracked by the index
 git stash --include-untracked
 # show files in stash
@@ -117,11 +117,11 @@ git blame filename - show where the files came from, which commit
 git diff HEAD HEAD~2  show diff between commits :D:
 git diff branchname1 branchname2
 
-git log --graph --decorate --online
+git log --graph --decorate --oneline
 git log --patch  -- which changes where introduced in the commit
 git log --grep apples --oneline  -- only show commits with name apples
-git log --Gapples --patch -- show commits which removed apples text from files in which commits :D
-git log -3 ---oneline show only 3 commits
+git log -Gapples --patch -- show commits which removed apples text from files in which commits :D
+git log -3 --oneline show only 3 commits
 git log HEAD~5..HEAD^ --oneline   shows only 5 commits from head until head :D
 git log nogood..master --oneline show only the difference between nogood and master branch
 
