@@ -9,7 +9,7 @@ git commit -v containts diff of the stuff in the commit message
 
 git log --stat  nice overview + show depth and extend stuff has changed in ghraph
 git log -p      actual diff what actually was changed.
-
+git log --graph --decorate   --online tGshow complete graph and show positional reference and on one line
 gitk --all &  graphical front end to see branches.
 
 git branch 
@@ -59,6 +59,10 @@ git rm --cached -- removes only from index
 # git reset HEAD file > does not in the repository but does a mixed reset -> ergo resets the index for the file
 # git reset --hard HEAD > popular command to do a clean sheet so all is equal to repository.
 
+# git reset HEAD <file> only one file gets reset in the index from the commit
+# this is a soft for a hard reset on a specific file do:
+git checkout HEAD filename
+
 
 
 
@@ -83,6 +87,46 @@ gd git diff | mate
 gl git pull
 gp git push
 gst git status
+
+
+# saving working area 
+git stash save 
+# also include files not tracked by the index
+git stash --include-untracked
+# show files in stash
+git stash list
+
+# move data from stash to working area, can give a name for a specific stash number
+git stash apply
+
+# clear stash
+git stash clear
+
+# merge conflicts:
+# look in the .git folder many files
+git show bf0d97a # etc etc
+git show HEAD
+git show nameofthecommit
+git show HEAD^   (the ^ means the parent of the commit)
+git show HEAD^^  ( from head and 2 down :P )
+git show HEAD~2  ( same as before )
+git show HEAD~2^2 ( go two down, and then in the split, take the 2nd commit :P )
+git show HEAD@{"1 month ago"}   (show HEAD 1 month ago :D)
+
+git blame filename - show where the files came from, which commit
+git diff HEAD HEAD~2  show diff between commits :D:
+git diff branchname1 branchname2
+
+git log --graph --decorate --online
+git log --patch  -- which changes where introduced in the commit
+git log --grep apples --oneline  -- only show commits with name apples
+git log --Gapples --patch -- show commits which removed apples text from files in which commits :D
+git log -3 ---oneline show only 3 commits
+git log HEAD~5..HEAD^ --oneline   shows only 5 commits from head until head :D
+git log nogood..master --oneline show only the difference between nogood and master branch
+
+
+
 
 
 
